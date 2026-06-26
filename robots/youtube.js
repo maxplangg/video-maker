@@ -13,6 +13,8 @@ async function robot() {
     const videoInformation = await uploadVideo(content)
     await uploadThumbnail(videoInformation)
 
+    state.save(content)
+
     async function authenticateWithOAuth() {
         const webServer = await startWebServer()
         const OAuthClient = await createOAuthClient()
@@ -22,8 +24,6 @@ async function robot() {
         setGlobalGoogleAuthentication(OAuthClient)
         await stopWebServer(webServer)
     }
-
-    state.save(content)
 
     async function startWebServer() {
         return new Promise((resolve, reject) => {
